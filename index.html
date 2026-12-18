@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ArchimedesDev — projects and repositories.">
+  <title>ArchimedesDev</title>
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #080a0b;
+      --silver: #d3d6dc;
+      --muted: #9da3aa;
+      --aqua: #42c7b1;
+      --line: #285d56;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 34px 16px;
+      background: var(--black);
+      color: var(--silver);
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: block;
+      width: 92px;
+      height: 92px;
+      flex: 0 0 92px;
+      border-radius: 50%;
+      border: 1px solid var(--aqua);
+    }
+
+    h1 {
+      margin: 0;
+      color: #f0f1f3;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 6vw, 38px);
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+
+    .intro {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .featured {
+      margin: 24px 0 28px;
+      padding: 16px 18px 17px;
+      border: 1px solid var(--aqua);
+      background: #0c1111;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--aqua);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .featured a {
+      color: #e4e7e9;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      text-decoration: none;
+    }
+
+    .featured a:hover { color: var(--aqua); }
+
+    h2 {
+      margin: 0 0 9px;
+      color: #b9bec5;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: normal;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 2;
+    }
+
+    a {
+      color: var(--aqua);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:visited { color: #83b9ae; }
+    a:hover { color: #ffffff; }
+    a:focus-visible {
+      outline: 1px dashed var(--aqua);
+      outline-offset: 3px;
+    }
+
+    .repository-section {
+      margin-top: 27px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .all-repos {
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    footer {
+      margin-top: 30px;
+      padding-top: 12px;
+      border-top: 1px solid #1b302d;
+      color: #70777d;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 20px 12px; }
+      header { gap: 13px; }
+      .logo {
+        width: 74px;
+        height: 74px;
+        flex-basis: 74px;
+      }
+      .featured { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://github.com/ArchimedesDev"
+         aria-label="ArchimedesDev on GitHub">
+        <img class="logo"
+             src="logo.webp"
+             alt="ArchimedesDev owl emblem">
+      </a>
+      <div>
+        <h1>ArchimedesDev</h1>
+        <p class="intro">Independent projects &amp; experiments</p>
+      </div>
+    </header>
+
+    <section class="featured" aria-labelledby="featured-title">
+      <p class="eyebrow" id="featured-title">Main project</p>
+      <a href="https://github.com/ArchimedesDev/magister-notifier-template"
+         target="_blank" rel="noopener noreferrer">
+        Magister Notifier
+      </a>
+    </section>
+
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title">Other projects</h2>
+      <ul>
+        <li><a href="https://github.com/ArchimedesDev/nationscraft"
+          target="_blank" rel="noopener noreferrer">NationsCraft</a></li>
+        <li><a href="https://github.com/ArchimedesDev/thecapitalistchronicle"
+          target="_blank" rel="noopener noreferrer">The Capitalist Chronicle</a></li>
+        <li><a href="https://github.com/ArchimedesDev/ideoradar"
+          target="_blank" rel="noopener noreferrer">IdeoRadar</a></li>
+        <li><a href="https://github.com/ArchimedesDev/stemwijzer"
+          target="_blank" rel="noopener noreferrer">Stemwijzer</a></li>
+      </ul>
+    </section>
+
+    <section class="repository-section"
+             aria-labelledby="repositories-title">
+      <h2 id="repositories-title">Repositories</h2>
+      <ul id="repository-list" aria-live="polite">
+        <li>Loading repositories...</li>
+      </ul>
+      <p class="all-repos">
+        <a href="https://github.com/flintbruijn?tab=repositories"
+           target="_blank" rel="noopener noreferrer">
+          See all repositories on GitHub
+        </a>
+      </p>
+    </section>
+
+    <footer>ArchimedesDev · GitHub</footer>
+  </main>
+
+  <script>
+    // Load public repositories from the flintbruijn GitHub profile.
+    const repositoryList =
+      document.getElementById("repository-list");
+
+    const repositoriesUrl =
+      "https://api.github.com/users/flintbruijn/repos?per_page=100&type=owner&sort=updated";
+
+    fetch(repositoriesUrl, {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            "GitHub API request failed: " + response.status
+          );
+        }
+        return response.json();
+      })
+      .then((repositories) => {
+        if (!Array.isArray(repositories) ||
+            repositories.length === 0) {
+          throw new Error("No public repositories returned.");
+        }
+
+        repositories.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+
+        repositoryList.replaceChildren();
+
+        repositories.forEach((repository) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+
+          link.href = repository.html_url;
+          link.textContent = repository.name;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+
+          item.appendChild(link);
+          repositoryList.appendChild(item);
+        });
+      })
+      .catch(() => {
+        repositoryList.replaceChildren();
+
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+
+        link.href =
+          "https://github.com/flintbruijn?tab=repositories";
+        link.textContent =
+          "Open the repository list on GitHub";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        item.appendChild(link);
+        repositoryList.appendChild(item);
+      });
+  </script>
+</body>
+</html>
