@@ -7,6 +7,7 @@
   <meta name="description" content="ArchimedesDev — projects and repositories.">
   <title>ArchimedesDev</title>
   <link rel="icon" type="image/webp" href="logo.webp">
+
   <style>
     :root {
       color-scheme: dark;
@@ -17,7 +18,9 @@
       --line: #285d56;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -90,7 +93,9 @@
       text-decoration: none;
     }
 
-    .featured a:hover { color: var(--aqua); }
+    .featured a:hover {
+      color: var(--aqua);
+    }
 
     h2 {
       margin: 0 0 9px;
@@ -112,8 +117,14 @@
       text-underline-offset: 3px;
     }
 
-    a:visited { color: #83b9ae; }
-    a:hover { color: #ffffff; }
+    a:visited {
+      color: #83b9ae;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
     a:focus-visible {
       outline: 1px dashed var(--aqua);
       outline-offset: 3px;
@@ -140,19 +151,30 @@
     }
 
     @media (max-width: 480px) {
-      body { padding: 20px 12px; }
-      header { gap: 13px; }
+      body {
+        padding: 20px 12px;
+      }
+
+      header {
+        gap: 13px;
+      }
+
       .logo {
         width: 74px;
         height: 74px;
         flex-basis: 74px;
       }
-      .featured { padding: 14px; }
+
+      .featured {
+        padding: 14px;
+      }
     }
   </style>
 </head>
+
 <body>
   <main>
+
     <header>
       <a href="https://github.com/ArchimedesDev"
          aria-label="ArchimedesDev on GitHub">
@@ -160,87 +182,147 @@
              src="logo.webp"
              alt="ArchimedesDev owl emblem">
       </a>
+
       <div>
         <h1>ArchimedesDev</h1>
         <p class="intro">Independent projects &amp; experiments</p>
       </div>
     </header>
 
-    <section class="featured" aria-labelledby="featured-title">
-      <p class="eyebrow" id="featured-title">Main project</p>
+    <section class="featured">
+      <p class="eyebrow">Main project</p>
+
       <a href="https://github.com/ArchimedesDev/magister-notifier-template"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
         Magister Notifier
       </a>
     </section>
 
-    <section aria-labelledby="projects-title">
-      <h2 id="projects-title">Other projects</h2>
+    <section>
+      <h2>Other projects</h2>
+
       <ul>
-        <li><a href="https://github.com/ArchimedesDev/nationscraft"
-          target="_blank" rel="noopener noreferrer">NationsCraft</a></li>
-        <li><a href="https://github.com/ArchimedesDev/thecapitalistchronicle"
-          target="_blank" rel="noopener noreferrer">The Capitalist Chronicle</a></li>
-        <li><a href="https://github.com/ArchimedesDev/ideoradar"
-          target="_blank" rel="noopener noreferrer">IdeoRadar</a></li>
-        <li><a href="https://github.com/ArchimedesDev/stemwijzer"
-          target="_blank" rel="noopener noreferrer">Stemwijzer</a></li>
+        <li>
+          <a href="https://archimedesdev.github.io/nationscraft/"
+             target="_blank"
+             rel="noopener noreferrer">
+            NationsCraft
+          </a>
+        </li>
+
+        <li>
+          <a href="https://archimedesdev.github.io/thecapitalistchronicle/"
+             target="_blank"
+             rel="noopener noreferrer">
+            The Capitalist Chronicle
+          </a>
+        </li>
+
+        <li>
+          <a href="https://archimedesdev.github.io/ideoradar/"
+             target="_blank"
+             rel="noopener noreferrer">
+            IdeoRadar
+          </a>
+        </li>
+
+        <li>
+          <a href="https://archimedesdev.github.io/stemwijzer/"
+             target="_blank"
+             rel="noopener noreferrer">
+            Stemwijzer
+          </a>
+        </li>
       </ul>
     </section>
 
-    <section class="repository-section"
-             aria-labelledby="repositories-title">
-      <h2 id="repositories-title">Repositories</h2>
+    <section class="repository-section">
+      <h2>More repositories</h2>
+
       <ul id="repository-list" aria-live="polite">
         <li>Loading repositories...</li>
       </ul>
+
       <p class="all-repos">
-        <a href="https://github.com/flintbruijn?tab=repositories"
-           target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchimedesDev?tab=repositories"
+           target="_blank"
+           rel="noopener noreferrer">
           See all repositories on GitHub
         </a>
       </p>
     </section>
 
-    <footer>ArchimedesDev · GitHub</footer>
+    <footer>
+      ArchimedesDev · GitHub
+    </footer>
+
   </main>
 
   <script>
-    // Load public repositories from the flintbruijn GitHub profile.
+    // The GitHub account used throughout the website.
+    const GITHUB_USER = "ArchimedesDev";
+
     const repositoryList =
       document.getElementById("repository-list");
 
     const repositoriesUrl =
-      "https://api.github.com/users/flintbruijn/repos?per_page=100&type=owner&sort=updated";
+      `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&type=owner`;
+
+    // These repositories are already displayed above.
+    const displayedRepositories = new Set([
+      "magister-notifier-template",
+      "nationscraft",
+      "thecapitalistchronicle",
+      "ideoradar",
+      "stemwijzer"
+    ]);
 
     fetch(repositoriesUrl, {
-      headers: { Accept: "application/vnd.github+json" }
+      headers: {
+        Accept: "application/vnd.github+json"
+      }
     })
-      .then((response) => {
+      .then(response => {
         if (!response.ok) {
-          throw new Error(
-            "GitHub API request failed: " + response.status
-          );
-        }
-        return response.json();
-      })
-      .then((repositories) => {
-        if (!Array.isArray(repositories) ||
-            repositories.length === 0) {
-          throw new Error("No public repositories returned.");
+          throw new Error("GitHub API request failed");
         }
 
-        repositories.sort((a, b) =>
-          a.name.localeCompare(b.name)
-        );
+        return response.json();
+      })
+      .then(repositories => {
+        if (!Array.isArray(repositories)) {
+          throw new Error("Invalid repository data");
+        }
+
+        // Avoid displaying projects twice.
+        const otherRepositories = repositories
+          .filter(repository =>
+            !displayedRepositories.has(
+              repository.name.toLowerCase()
+            )
+          )
+          .sort((a, b) =>
+            a.name.localeCompare(b.name)
+          );
 
         repositoryList.replaceChildren();
 
-        repositories.forEach((repository) => {
+        if (otherRepositories.length === 0) {
+          const item = document.createElement("li");
+          item.textContent = "All repositories are listed above.";
+          repositoryList.appendChild(item);
+          return;
+        }
+
+        otherRepositories.forEach(repository => {
           const item = document.createElement("li");
           const link = document.createElement("a");
 
-          link.href = repository.html_url;
+          // GitHub Pages URL for every additional repository.
+          link.href =
+            `https://${GITHUB_USER.toLowerCase()}.github.io/${encodeURIComponent(repository.name)}/`;
+
           link.textContent = repository.name;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
@@ -256,9 +338,9 @@
         const link = document.createElement("a");
 
         link.href =
-          "https://github.com/flintbruijn?tab=repositories";
-        link.textContent =
-          "Open the repository list on GitHub";
+          `https://github.com/${GITHUB_USER}?tab=repositories`;
+
+        link.textContent = "Open all repositories on GitHub";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
@@ -266,5 +348,6 @@
         repositoryList.appendChild(item);
       });
   </script>
+
 </body>
 </html>
