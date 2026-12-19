@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ArchimedesDev — projects and repositories.">
+  <meta name="description" content="ArchimedesDev — projects, repositories and social links.">
   <title>ArchimedesDev</title>
   <link rel="icon" type="image/webp" href="logo.webp">
 
@@ -12,6 +12,7 @@
     :root {
       color-scheme: dark;
       --black: #080a0b;
+      --panel: #0c1111;
       --silver: #d3d6dc;
       --muted: #9da3aa;
       --aqua: #42c7b1;
@@ -31,10 +32,76 @@
       font-size: 13px;
     }
 
+    .layout {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 700px);
+      gap: 22px;
+      align-items: start;
+      width: 100%;
+      max-width: 930px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      padding: 16px 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .sidebar h2 {
+      margin: 0 0 11px;
+      color: var(--aqua);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: normal;
+    }
+
+    .sidebar .sidebar-label {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sidebar nav a {
+      display: block;
+      color: var(--aqua);
+      text-decoration: none;
+      line-height: 1.5;
+    }
+
+    .sidebar nav a:hover {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .sidebar .link-mark {
+      display: inline-block;
+      width: 19px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .sidebar hr {
+      height: 0;
+      margin: 17px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+
     main {
       width: 100%;
-      max-width: 700px;
-      margin: 0 auto;
+      min-width: 0;
     }
 
     header {
@@ -50,8 +117,8 @@
       width: 92px;
       height: 92px;
       flex: 0 0 92px;
-      border-radius: 50%;
       border: 1px solid var(--aqua);
+      border-radius: 50%;
     }
 
     h1 {
@@ -75,7 +142,7 @@
       margin: 24px 0 28px;
       padding: 16px 18px 17px;
       border: 1px solid var(--aqua);
-      background: #0c1111;
+      background: var(--panel);
     }
 
     .eyebrow {
@@ -97,7 +164,7 @@
       color: var(--aqua);
     }
 
-    h2 {
+    main h2 {
       margin: 0 0 9px;
       color: #b9bec5;
       font-family: Georgia, "Times New Roman", serif;
@@ -111,18 +178,18 @@
       line-height: 2;
     }
 
-    a {
+    main a {
       color: var(--aqua);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
-    a:visited {
+    main a:visited {
       color: #83b9ae;
     }
 
-    a:hover {
-      color: #ffffff;
+    main a:hover {
+      color: #fff;
     }
 
     a:focus-visible {
@@ -150,9 +217,24 @@
       text-align: center;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 700px) {
       body {
         padding: 20px 12px;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px 14px;
       }
 
       header {
@@ -169,95 +251,138 @@
         padding: 14px;
       }
     }
+
+    @media (max-width: 360px) {
+      .sidebar nav {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <main>
+  <div class="layout">
 
-    <header>
-      <a href="https://github.com/ArchimedesDev"
-         aria-label="ArchimedesDev on GitHub">
-        <img class="logo"
-             src="logo.webp"
-             alt="ArchimedesDev owl emblem">
-      </a>
+    <aside class="sidebar" aria-label="Social media and support links">
+      <p class="sidebar-label">Find me online</p>
+      <h2>Socials</h2>
 
-      <div>
-        <h1>ArchimedesDev</h1>
-        <p class="intro">Independent projects &amp; experiments</p>
-      </div>
-    </header>
-
-    <section class="featured">
-      <p class="eyebrow">Main project</p>
-
-      <a href="https://github.com/ArchimedesDev/magister-notifier-template"
-         target="_blank"
-         rel="noopener noreferrer">
-        Magister Notifier
-      </a>
-    </section>
-
-    <section>
-      <h2>Other projects</h2>
-
-      <ul>
-        <li>
-          <a href="https://archimedesdev.github.io/nationscraft/"
-             target="_blank"
-             rel="noopener noreferrer">
-            NationsCraft
-          </a>
-        </li>
-
-        <li>
-          <a href="https://archimedesdev.github.io/thecapitalistchronicle/"
-             target="_blank"
-             rel="noopener noreferrer">
-            The Capitalist Chronicle
-          </a>
-        </li>
-
-        <li>
-          <a href="https://archimedesdev.github.io/ideoradar/"
-             target="_blank"
-             rel="noopener noreferrer">
-            IdeoRadar
-          </a>
-        </li>
-
-        <li>
-          <a href="https://archimedesdev.github.io/stemwijzer/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Stemwijzer
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="repository-section">
-      <h2>More repositories</h2>
-
-      <ul id="repository-list" aria-live="polite">
-        <li>Loading repositories...</li>
-      </ul>
-
-      <p class="all-repos">
-        <a href="https://github.com/ArchimedesDev?tab=repositories"
-           target="_blank"
-           rel="noopener noreferrer">
-          See all repositories on GitHub
+      <nav aria-label="Social media">
+        <a href="https://www.reddit.com/user/FlintBruijn/"
+           target="_blank" rel="noopener noreferrer">
+          <span class="link-mark">[R]</span> Reddit
         </a>
-      </p>
-    </section>
 
-    <footer>
-      ArchimedesDev · GitHub
-    </footer>
+        <a href="https://www.youtube.com/@ArchimedesDev"
+           target="_blank" rel="noopener noreferrer">
+          <span class="link-mark">[Y]</span> YouTube
+        </a>
 
-  </main>
+        <a href="https://github.com/ArchimedesDev"
+           target="_blank" rel="noopener noreferrer">
+          <span class="link-mark">[G]</span> GitHub
+        </a>
+      </nav>
+
+      <hr>
+
+      <p class="sidebar-label">Support the projects</p>
+      <h2>Support</h2>
+
+      <nav aria-label="Support links">
+        <a href="https://ko-fi.com/archimedesdev"
+           target="_blank" rel="noopener noreferrer">
+          <span class="link-mark">[K]</span> Ko-fi
+        </a>
+
+        <a href="https://www.patreon.com/cw/ArchimedesDev"
+           target="_blank" rel="noopener noreferrer">
+          <span class="link-mark">[P]</span> Patreon
+        </a>
+
+        <a href="https://paypal.me/archimedesdev"
+           target="_blank" rel="noopener noreferrer">
+          <span class="link-mark">[$]</span> PayPal
+        </a>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <a href="https://github.com/ArchimedesDev"
+           aria-label="ArchimedesDev on GitHub">
+          <img class="logo"
+               src="logo.webp"
+               alt="ArchimedesDev owl emblem">
+        </a>
+
+        <div>
+          <h1>ArchimedesDev</h1>
+          <p class="intro">Independent projects &amp; experiments</p>
+        </div>
+      </header>
+
+      <section class="featured">
+        <p class="eyebrow">Main project</p>
+
+        <a href="https://github.com/ArchimedesDev/magister-notifier-template"
+           target="_blank" rel="noopener noreferrer">
+          Magister Notifier
+        </a>
+      </section>
+
+      <section>
+        <h2>Other projects</h2>
+
+        <ul>
+          <li>
+            <a href="https://archimedesdev.github.io/nationscraft/"
+               target="_blank" rel="noopener noreferrer">
+              NationsCraft
+            </a>
+          </li>
+
+          <li>
+            <a href="https://archimedesdev.github.io/thecapitalistchronicle/"
+               target="_blank" rel="noopener noreferrer">
+              The Capitalist Chronicle
+            </a>
+          </li>
+
+          <li>
+            <a href="https://archimedesdev.github.io/ideoradar/"
+               target="_blank" rel="noopener noreferrer">
+              IdeoRadar
+            </a>
+          </li>
+
+          <li>
+            <a href="https://archimedesdev.github.io/stemwijzer/"
+               target="_blank" rel="noopener noreferrer">
+              Stemwijzer
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="repository-section">
+        <h2>More repositories</h2>
+
+        <ul id="repository-list" aria-live="polite">
+          <li>Loading repositories...</li>
+        </ul>
+
+        <p class="all-repos">
+          <a href="https://github.com/ArchimedesDev?tab=repositories"
+             target="_blank" rel="noopener noreferrer">
+            See all repositories on GitHub
+          </a>
+        </p>
+      </section>
+
+      <footer>ArchimedesDev · GitHub</footer>
+    </main>
+  </div>
 
   <script>
     // The GitHub account used throughout the website.
@@ -295,7 +420,6 @@
           throw new Error("Invalid repository data");
         }
 
-        // Avoid displaying projects twice.
         const otherRepositories = repositories
           .filter(repository =>
             !displayedRepositories.has(
@@ -319,7 +443,7 @@
           const item = document.createElement("li");
           const link = document.createElement("a");
 
-          // GitHub Pages URL for every additional repository.
+          // Link to the GitHub Pages project site.
           link.href =
             `https://${GITHUB_USER.toLowerCase()}.github.io/${encodeURIComponent(repository.name)}/`;
 
